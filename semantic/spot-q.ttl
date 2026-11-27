@@ -1,0 +1,200 @@
+@prefix spot-q:  <https://design-computation-rwth.github.io/spot-demonstrator/spot-q#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix vann:    <http://purl.org/vocab/vann/> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+
+<https://design-computation-rwth.github.io/spot-demonstrator/spot-q>
+    a owl:Ontology ;
+    dcterms:title "SPOT-Q function vocabulary"@en ;
+    dcterms:creator "Oliver Schulz, Design Computation, RWTH Aachen University" ;
+    dcterms:created "2026-10-07"^^xsd:date ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    owl:versionInfo "0.1.0" ;
+    vann:preferredNamespacePrefix "spot-q" ;
+    vann:preferredNamespaceUri "https://design-computation-rwth.github.io/spot-demonstrator/spot-q#" ;
+    rdfs:seeAlso <https://w3id.org/spot> ;
+    dcterms:description """Terms for the Functional Satellite operations of the SPOT-Q satellite.
+        The vocabulary names functions. It does not define classes of the SPOT domain.
+        The SPOT-Q satellite serves these operations at /fs/spot-q.
+        Call them from a SPARQL SERVICE block.
+        The property functions use the magic-predicate form:
+        a subject, a spot-q property, and a blank node that holds the descriptor terms.
+        A space can appear more than once in its building, for example a standard detail that applies to several windows.
+        Each of these appearances gives the space one place, and a space inside such a space repeats with it.
+        A distance is the distance between the nearest places.
+        A spatial relation holds when it holds for one pair of places.
+        spot-q:disconnected holds only when no place of one space connects to a place of the other.
+        An IRI that names no space in the loaded graph has no extent: no relation holds for it, and the functions return no distance for it."""@en .
+
+#################################################################
+#    Property functions: transformation
+#################################################################
+
+spot-q:transformationMatrix
+    a rdf:Property ;
+    rdfs:label "transformationMatrix"@en ;
+    rdfs:comment """Returns the affine column-major matrix that maps coordinates from the source space into the target space.
+        If the target is not bound, the function maps each source space to its scene root.
+        Descriptor terms: spot-q:target, spot-q:value, spot-q:root."""@en .
+
+#################################################################
+#    Property functions: distance
+#################################################################
+
+spot-q:distance
+    a rdf:Property ;
+    rdfs:label "distance"@en ;
+    rdfs:comment """Returns the shortest three-dimensional AABB clearance between the source and the target.
+        The result is zero when the extents touch or overlap.
+        The target is a space IRI or a WKT POINT literal.
+        Descriptor terms: spot-q:target, spot-q:value.
+        A scalar function with the same IRI takes two operands and returns the distance."""@en .
+
+spot-q:distanceHorizontally
+    a rdf:Property ;
+    rdfs:label "distanceHorizontally"@en ;
+    rdfs:comment """Returns the shortest AABB clearance in the horizontal XY plane.
+        The function ignores vertical separation.
+        Descriptor terms: spot-q:target, spot-q:value."""@en .
+
+spot-q:distanceVertically
+    a rdf:Property ;
+    rdfs:label "distanceVertically"@en ;
+    rdfs:comment """Returns the shortest AABB clearance along the Z axis.
+        The function ignores horizontal separation.
+        Descriptor terms: spot-q:target, spot-q:value."""@en .
+
+#################################################################
+#    Property functions and scalar functions: spatial relations
+#################################################################
+
+spot-q:inside
+    a rdf:Property ;
+    rdfs:label "inside"@en ;
+    rdfs:comment """Returns the spaces whose AABBs are fully contained in the AABB of the target space.
+        If the subject is bound, the function tests it and does not enumerate spaces.
+        Descriptor terms: spot-q:target, spot-q:limit.
+        A scalar function with the same IRI returns true when the first AABB is inside the second AABB."""@en .
+
+spot-q:within
+    a rdf:Property ;
+    rdfs:label "within"@en ;
+    rdfs:comment """Returns the spaces that belong inside the target space.
+        A space belongs inside when its AABB is fully contained, or when it shares volume with the target.
+        A neighbor that only touches the target does not count.
+        Use this property instead of spot-q:inside for authored building data.
+        A room that is flush with a storey boundary can miss strict containment because of rounding.
+        Descriptor terms: spot-q:target, spot-q:limit."""@en .
+
+spot-q:intersects
+    a rdf:Property ;
+    rdfs:label "intersects"@en ;
+    rdfs:comment """Returns the spaces whose AABBs share any point with the AABB of the target space.
+        The shared region can have any dimension.
+        Use spot-q:overlaps to test for shared volume.
+        Descriptor terms: spot-q:target, spot-q:limit.
+        A scalar function with the same IRI takes two space IRIs and returns true when the two AABBs share any point."""@en .
+
+spot-q:touches
+    a rdf:Property ;
+    rdfs:label "touches"@en ;
+    rdfs:comment """Returns the spaces whose AABBs meet the AABB of the target space at the boundary.
+        The interiors of the two AABBs do not meet.
+        Descriptor terms: spot-q:target, spot-q:limit."""@en .
+
+spot-q:overlaps
+    a rdf:Property ;
+    rdfs:label "overlaps"@en ;
+    rdfs:comment """Returns the spaces whose AABBs share volume with the AABB of the target space.
+        Neither AABB fully contains the other.
+        Descriptor terms: spot-q:target, spot-q:limit."""@en .
+
+spot-q:contains
+    a rdf:Property ;
+    rdfs:label "contains"@en ;
+    rdfs:comment """Returns the spaces whose AABBs fully contain the AABB of the target space.
+        Descriptor terms: spot-q:target, spot-q:limit.
+        A scalar function with the same IRI returns true when the first AABB contains the second AABB."""@en .
+
+spot-q:equals
+    a rdf:Property ;
+    rdfs:label "equals"@en ;
+    rdfs:comment """Returns the spaces whose AABBs are equal to the AABB of the target space.
+        The comparison uses the spatial tolerance of the satellite.
+        Descriptor terms: spot-q:target, spot-q:limit."""@en .
+
+spot-q:disconnected
+    a rdf:Property ;
+    rdfs:label "disconnected"@en ;
+    rdfs:comment """Returns the spaces whose AABBs neither intersect nor touch the AABB of the target space.
+        Descriptor terms: spot-q:target, spot-q:limit."""@en .
+
+#################################################################
+#    Property function: neighbor search
+#################################################################
+
+spot-q:nearby
+    a rdf:Property ;
+    rdfs:label "nearby"@en ;
+    rdfs:comment """Searches the spatial index for the spaces near a center.
+        The function returns the spaces and their AABB clearance distances, ordered by distance.
+        Descriptor terms: spot-q:center, spot-q:radius, spot-q:limit, spot-q:value, spot-q:root.
+        A table-valued function with the same IRI takes the arguments center, radius, and limit.
+        It returns the columns space and distance."""@en .
+
+#################################################################
+#    Scalar function
+#################################################################
+
+spot-q:absolutePosition
+    a rdf:Property ;
+    rdfs:label "absolutePosition"@en ;
+    rdfs:comment """Scalar function. Takes a space IRI.
+        Returns the absolute world position of the space as a GeoSPARQL WKT POINT Z literal."""@en .
+
+#################################################################
+#    Descriptor terms
+#################################################################
+
+spot-q:target
+    a rdf:Property ;
+    rdfs:label "target"@en ;
+    rdfs:comment """The space or point to compare the subject with.
+        In spot-q:transformationMatrix, this term is the space that receives the coordinates.
+        In the distance functions, this term can also be a WKT POINT literal.
+        In the relation functions, this term is a space IRI."""@en .
+
+spot-q:value
+    a rdf:Property ;
+    rdfs:label "value"@en ;
+    rdfs:comment """The output variable of the function.
+        The value is a matrix for spot-q:transformationMatrix, and a distance in scene length units for the distance functions and spot-q:nearby."""@en .
+
+spot-q:root
+    a rdf:Property ;
+    rdfs:label "root"@en ;
+    rdfs:comment """The space that defines the frame for the result.
+        This space does not need to be a scene root.
+        Name a space that appears in more than one tree, for example a document sheet, to resolve the result in the frame of that space.
+        If this term is not given, each space uses its placement with the highest priority.
+        Used with spot-q:transformationMatrix and spot-q:nearby."""@en .
+
+spot-q:center
+    a rdf:Property ;
+    rdfs:label "center"@en ;
+    rdfs:comment "The search center of spot-q:nearby. The value is a space IRI or a WKT POINT literal."@en .
+
+spot-q:radius
+    a rdf:Property ;
+    rdfs:label "radius"@en ;
+    rdfs:comment "The search radius of spot-q:nearby, in scene length units."@en .
+
+spot-q:limit
+    a rdf:Property ;
+    rdfs:label "limit"@en ;
+    rdfs:comment """The maximum number of spaces that the function returns. The default is 100.
+        In spot-q:nearby, this term is a candidate budget and not the final result limit.
+        The outer query can still filter, order, and limit the rows."""@en .

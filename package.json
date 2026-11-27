@@ -1,0 +1,47 @@
+{
+  "name": "@spot-demonstrator/spot-q-satellite",
+  "version": "0.3.0",
+  "private": true,
+  "description": "A Functional Satellite for spatial queries over SPOT-AM and SPOT-SG through SPARQL SERVICE.",
+  "license": "MIT",
+  "author": "Oliver Schulz (Design Computation, RWTH Aachen University)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/OlliSchu/spot-q-standalone.git"
+  },
+  "homepage": "https://github.com/OlliSchu/spot-q-standalone#readme",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "start": "tsx src/cli.ts observatory",
+    "format:check": "prettier --check .",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "tsx --test tests/integration/*.test.ts",
+    "typecheck:all": "npm run typecheck && npm run typecheck --workspaces --if-present",
+    "test:all": "npm test && npm test --workspaces --if-present",
+    "validate": "npm run format:check && npm run typecheck:all && npm run test:all"
+  },
+  "dependencies": {
+    "@spot-demonstrator/satellite-protocol": "*",
+    "@spot-demonstrator/spatial-core": "*",
+    "cors": "^2.8.6",
+    "express": "^5.1.0",
+    "oxigraph": "^0.5.9"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/node": "^22.0.0",
+    "prettier": "^3.9.6",
+    "tsx": "^4.23.1",
+    "typescript": "^7.0.2"
+  }
+}

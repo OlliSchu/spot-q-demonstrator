@@ -1,0 +1,75 @@
+cff-version: 1.2.0
+message: "If you use this repository, cite it with the metadata in this file."
+type: software
+title: "SPOT-Q: Spatial Queries over SPOT through SPARQL SERVICE"
+abstract: >-
+  SPOT-Q is a Functional Satellite that adds spatial functions to SPARQL
+  through the SERVICE clause. It reads SPOT graphs, composes the SPOT-SG
+  transformation chains, derives boxes from the qualitative SPOT-AM
+  placements, and computes distances and topological relations between
+  spaces in the Asset Space. The repository contains the satellite, the
+  spatial engine, and the domain-independent Functional Satellite protocol.
+authors:
+  - family-names: Schulz
+    given-names: Oliver
+    affiliation: "Design Computation, RWTH Aachen University"
+    orcid: "https://orcid.org/0000-0002-4722-4621"
+version: 0.3.0
+license: MIT
+repository-code: "https://github.com/OlliSchu/spot-q-standalone"
+keywords:
+  - SPOT
+  - SPOT-AM
+  - SPOT-SG
+  - SPARQL
+  - SERVICE
+  - Functional Satellite
+  - Linked Building Data
+  - spatial query
+references:
+  - type: conference-paper
+    title: "Leveraging the SPARQL SERVICE Clause for External Computation on Linked Building Data"
+    authors:
+      - family-names: Schulz
+        given-names: Oliver
+      - family-names: Oraskari
+        given-names: Jyrki
+      - family-names: Göbels
+        given-names: Anne
+      - family-names: Werbrouck
+        given-names: Jeroen
+      - family-names: Beetz
+        given-names: Jakob
+    collection-title: "Proceedings of the European Conference on Product and Process Modelling in the Building Industry"
+    year: 2026
+    publisher:
+      name: Zenodo
+    doi: 10.5281/zenodo.22679757
+  - type: article
+    title: "Ontology-Based Spatial Interlinking of Heterogeneous Asset Data for Bridge Documentation"
+    authors:
+      - family-names: Göbels
+        given-names: Anne
+      - family-names: Schulz
+        given-names: Oliver
+      - family-names: Peng
+        given-names: Mengyan
+      - family-names: Florek
+        given-names: Morris
+      - family-names: Beetz
+        given-names: Jakob
+      - family-names: Marx
+        given-names: Steffen
+      - family-names: Kang
+        given-names: Chongjie
+    journal: "Automation in Construction"
+    volume: 193
+    start: 107314
+    year: 2027
+    doi: 10.1016/j.autcon.2026.107314
+  - type: generic
+    title: "SPOT: Space Types Ontology"
+    url: "https://w3id.org/spot"
+    repository-code: "https://github.com/Design-Computation-RWTH/spot"
+    authors:
+      - name: "Design Computation, RWTH Aachen University"

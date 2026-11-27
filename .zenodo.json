@@ -1,0 +1,46 @@
+{
+  "title": "SPOT-Q: Spatial Queries over SPOT through SPARQL SERVICE",
+  "upload_type": "software",
+  "version": "0.3.0",
+  "description": "<p>SPOT-Q is a Functional Satellite that adds spatial functions to SPARQL through the SERVICE clause. It reads SPOT graphs, composes the SPOT-SG transformation chains, derives boxes from the qualitative SPOT-AM placements, and computes distances and topological relations between spaces in the Asset Space.</p><p>The repository contains the satellite, the spatial engine (spatial-core), the domain-independent Functional Satellite protocol (satellite-protocol), the SPOT-Q function vocabulary, and a Domhof 6 test graph.</p>",
+  "creators": [
+    {
+      "name": "Schulz, Oliver",
+      "affiliation": "Design Computation, RWTH Aachen University",
+      "orcid": "0000-0002-4722-4621"
+    }
+  ],
+  "license": "MIT",
+  "access_right": "open",
+  "language": "eng",
+  "keywords": [
+    "SPOT",
+    "SPOT-AM",
+    "SPOT-SG",
+    "SPARQL",
+    "SERVICE",
+    "Functional Satellite",
+    "Linked Building Data",
+    "spatial query"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.22679757",
+      "relation": "isSupplementTo",
+      "scheme": "doi",
+      "resource_type": "publication-conferencepaper"
+    },
+    {
+      "identifier": "10.1016/j.autcon.2026.107314",
+      "relation": "references",
+      "scheme": "doi",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://w3id.org/spot",
+      "relation": "references",
+      "scheme": "url"
+    }
+  ],
+  "notes": "The vocabulary in semantic/ and the test graph in data/ are licensed under CC BY 4.0."
+}

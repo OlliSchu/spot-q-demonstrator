@@ -1,0 +1,24 @@
+{
+  "name": "@spot-demonstrator/satellite-protocol",
+  "version": "0.4.2",
+  "private": true,
+  "description": "Domain-independent Functional Satellite protocol and federation support.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "test": "tsx --test tests/**/*.test.ts",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@rdfjs/types": "^2.0.1",
+    "express": "^5.1.0",
+    "rdf-data-factory": "^2.0.2",
+    "sparqljs": "^3.7.3"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/sparqljs": "^3.1.12"
+  }
+}

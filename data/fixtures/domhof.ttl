@@ -1,0 +1,485 @@
+# Domhof 6: SPOT test graph for the SPOT-Q integration tests.
+#
+# Reduced extract of a Domhof 6 export. The extract keeps the spaces,
+# appearances, and referents that the tests use. It is not the dataset of the
+# competency questions CQ-S1 to CQ-S3. That dataset is in SPOT Demonstrator.
+# Distributions name the original files, but this repository does not include
+# them. All IRIs use the placeholder namespace https://example.org/domhof/.
+
+@prefix domhof: <https://example.org/domhof/>.
+@prefix spot: <https://w3id.org/spot#>.
+@prefix spot-am: <https://w3id.org/spot/am#>.
+@prefix spot-sg: <https://w3id.org/spot/sg#>.
+@prefix gom: <https://w3id.org/gom#>.
+@prefix reloc: <https://w3id.org/reloc#>.
+@prefix bot: <https://w3id.org/bot#>.
+@prefix dot: <https://w3id.org/dot#>.
+@prefix qudt: <http://qudt.org/schema/qudt/>.
+@prefix unit: <http://qudt.org/vocab/unit/>.
+@prefix dcat: <http://www.w3.org/ns/dcat#>.
+@prefix dcterms: <http://purl.org/dc/terms/>.
+@prefix foaf: <http://xmlns.com/foaf/0.1/>.
+@prefix prov: <http://www.w3.org/ns/prov#>.
+@prefix sosa: <http://www.w3.org/ns/sosa/>.
+@prefix exif: <http://www.w3.org/2003/12/exif/ns#>.
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>.
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#>.
+
+# ---- Asset Space ----
+
+domhof:assetspace-domhof-6 a spot:AssetSpace;
+    rdfs:label "Domhof-6";
+    qudt:hasUnit unit:M;
+    spot:represents domhof:ref_domhof-6;
+    spot-sg:hasBoundingBox "[-7.793029,-3.405834,-5.136005,7.793029,3.405834,5.136005]"^^spot-sg:boundingBoxArray;
+    spot:hasXAxis domhof:assetspace-domhof-6_x_axis;
+    spot:hasYAxis domhof:assetspace-domhof-6_y_axis;
+    spot:hasZAxis domhof:assetspace-domhof-6_z_axis.
+
+domhof:assetspace-domhof-6_x_axis a spot:Axis;
+    rdfs:label "X axis of Domhof-6";
+    spot:hasDirection spot:Right.
+
+domhof:assetspace-domhof-6_y_axis a spot:Axis;
+    rdfs:label "Y axis of Domhof-6";
+    spot:hasDirection spot:Rear.
+
+domhof:assetspace-domhof-6_z_axis a spot:Axis;
+    rdfs:label "Z axis of Domhof-6";
+    spot:hasDirection spot:Top.
+
+# ---- Document Space: plan sheet GC_030 ----
+
+domhof:distribution_sheet-gc-030 a dcat:Distribution;
+    rdfs:label "GC_030 distribution";
+    dcat:accessURL <https://example.org/domhof/files/GC_030.png>;
+    dcat:downloadURL <https://example.org/domhof/files/GC_030.png>;
+    dcat:mediaType "image/png";
+    dcterms:format "image/png";
+    dcterms:title "GC_030".
+
+domhof:sheet-gc-030 a spot:DocumentSpace;
+    rdfs:label "GC_030";
+    qudt:hasUnit unit:PIXEL;
+    spot-sg:hasBoundingBox "[0,-6380.000114,0,14381.999969,0,0]"^^spot-sg:boundingBoxArray;
+    spot:hasXAxis domhof:sheet-gc-030_x_axis;
+    spot:hasYAxis domhof:sheet-gc-030_y_axis;
+    spot:hasZAxis domhof:sheet-gc-030_z_axis;
+    dcat:distribution domhof:distribution_sheet-gc-030.
+
+domhof:sheet-gc-030_x_axis a spot:Axis;
+    rdfs:label "X axis of GC_030";
+    spot:hasDirection spot:Right.
+
+domhof:sheet-gc-030_y_axis a spot:Axis;
+    rdfs:label "Y axis of GC_030";
+    spot:hasDirection spot:Bottom.
+
+domhof:sheet-gc-030_z_axis a spot:Axis;
+    rdfs:label "Z axis of GC_030";
+    spot:hasDirection spot:Front.
+
+# ---- Floor plans on GC_030 ----
+
+domhof:app_plan-dg-in-assetspace-domhof-6 a spot:AssetAppearance;
+    spot:appearsIn domhof:assetspace-domhof-6;
+    gom:hasTransformationMatrix "[0.00638,0,0,0,0,0.00638,0,0,0,0,0.00638,0,0.308651,-0.788494,2.184959,1]"^^gom:columnMajorArray.
+
+domhof:app_plan-dg-in-sheet-gc-030 a spot:DocumentAppearance;
+    spot:appearsIn domhof:sheet-gc-030;
+    gom:hasTransformationMatrix "[1,0,0,0,0,1,0,0,0,0,1,0,11977.185547,-1981.464966,0,1]"^^gom:columnMajorArray.
+
+domhof:app_plan-ug-in-assetspace-domhof-6 a spot:AssetAppearance;
+    spot:appearsIn domhof:assetspace-domhof-6;
+    gom:hasTransformationMatrix "[0.00638,0,0,0,0,0.00638,0,0,0,0,0.00638,0,0.216801,0.451288,-3.281251,1]"^^gom:columnMajorArray.
+
+domhof:app_plan-ug-in-sheet-gc-030 a spot:DocumentAppearance;
+    spot:appearsIn domhof:sheet-gc-030;
+    gom:hasTransformationMatrix "[1,0,0,0,0,1,0,0,0,0,1,0,2611.48877,-1756.441895,0,1]"^^gom:columnMajorArray.
+
+domhof:plan-dg a spot:HorizontalAreaSpace, spot:EntitySpace;
+    rdfs:label "HorizontalAreaSpace_GC_030_Dachgeschoss";
+    qudt:hasUnit unit:PIXEL;
+    spot:represents domhof:ref_plan-dg;
+    spot-sg:hasBoundingBox "[-1505.48315,-1004.374981,0,1505.48315,1004.374981,0]"^^spot-sg:boundingBoxArray;
+    spot:hasAppearance domhof:app_plan-dg-in-assetspace-domhof-6, domhof:app_plan-dg-in-sheet-gc-030.
+
+domhof:plan-ug a spot:HorizontalAreaSpace, spot:EntitySpace;
+    rdfs:label "HorizontalAreaSpace_GC_030_Untergeschoss";
+    qudt:hasUnit unit:PIXEL;
+    spot:represents domhof:ref_plan-ug;
+    spot-sg:hasBoundingBox "[-1915.5159,-1274.161696,0,1915.5159,1274.161696,0]"^^spot-sg:boundingBoxArray;
+    spot:hasAppearance domhof:app_plan-ug-in-assetspace-domhof-6, domhof:app_plan-ug-in-sheet-gc-030.
+
+# ---- Storeys and rooms ----
+
+domhof:app_vs-0-eg-in-assetspace-domhof-6 a spot:AssetAppearance;
+    spot:appearsIn domhof:assetspace-domhof-6;
+    gom:hasTransformationMatrix "[1,0,0,0,0,1,0,0,0,0,1,0,0,0,-3.450521,1]"^^gom:columnMajorArray.
+
+domhof:app_vs-0-flur-in-vs-0-eg a spot:EntityAppearance;
+    spot:appearsIn domhof:vs-0-eg;
+    gom:hasTransformationMatrix "[1,0,0,0,0,1,0,0,0,0,1,0,1.792086,0,0,1]"^^gom:columnMajorArray.
+
+domhof:app_vs-0-heizung-in-vs-0-eg a spot:EntityAppearance;
+    spot:appearsIn domhof:vs-0-eg;
+    gom:hasTransformationMatrix "[1,0,0,0,0,1,0,0,0,0,1,0,-1.301855,-1.646179,0,1]"^^gom:columnMajorArray.
+
+domhof:app_vs-0-magazin-in-vs-0-eg a spot:EntityAppearance;
+    spot:appearsIn domhof:vs-0-eg;
+    gom:hasTransformationMatrix "[1,0,0,0,0,1,0,0,0,0,1,0,5.537528,0,0,1]"^^gom:columnMajorArray.
+
+domhof:app_vs-0-pumpenraum-in-vs-0-eg a spot:EntityAppearance;
+    spot:appearsIn domhof:vs-0-eg;
+    gom:hasTransformationMatrix "[1,0,0,0,0,1,0,0,0,0,1,0,-5.349443,0,0,1]"^^gom:columnMajorArray.
+
+domhof:app_vs-0-vorraete-in-vs-0-eg a spot:EntityAppearance;
+    spot:appearsIn domhof:vs-0-eg;
+    gom:hasTransformationMatrix "[1,0,0,0,0,1,0,0,0,0,1,0,-1.301855,1.759655,0,1]"^^gom:columnMajorArray.
+
+domhof:app_vs-2-boden-in-vs-2-dg a spot:EntityAppearance;
+    spot:appearsIn domhof:vs-2-dg;
+    gom:hasTransformationMatrix "[1,0,0,0,0,1,0,0,0,0,1,0,-5.314655,0,0.000001,1]"^^gom:columnMajorArray.
+
+domhof:app_vs-2-dg-in-assetspace-domhof-6 a spot:AssetAppearance;
+    spot:appearsIn domhof:assetspace-domhof-6;
+    gom:hasTransformationMatrix "[1,0,0,0,0,1,0,0,0,0,1,0,0,-0.000004,3.160482,1]"^^gom:columnMajorArray.
+
+domhof:vs-0-eg a spot:VolumeSpace, spot:EntitySpace;
+    rdfs:label "0-EG";
+    qudt:hasUnit unit:M;
+    spot:represents domhof:ref_0-eg;
+    spot-sg:hasBoundingBox "[-7.793029,-3.405834,-1.685484,7.793029,3.405834,1.685484]"^^spot-sg:boundingBoxArray;
+    spot:hasAppearance domhof:app_vs-0-eg-in-assetspace-domhof-6.
+
+domhof:vs-0-flur a spot:VolumeSpace, spot:EntitySpace;
+    rdfs:label "0-Flur";
+    qudt:hasUnit unit:M;
+    spot:represents domhof:ref_0-flur;
+    spot-sg:hasBoundingBox "[-1.48994,-3.405834,-1.685484,1.48994,3.405834,1.685484]"^^spot-sg:boundingBoxArray;
+    spot:hasAppearance domhof:app_vs-0-flur-in-vs-0-eg.
+
+domhof:vs-0-heizung a spot:VolumeSpace, spot:EntitySpace;
+    rdfs:label "0-Heizung";
+    qudt:hasUnit unit:M;
+    spot:represents domhof:ref_0-heizung;
+    spot-sg:hasBoundingBox "[-1.604001,-1.759655,-1.685484,1.604001,1.759655,1.685484]"^^spot-sg:boundingBoxArray;
+    spot:hasAppearance domhof:app_vs-0-heizung-in-vs-0-eg.
+
+domhof:vs-0-magazin a spot:VolumeSpace, spot:EntitySpace;
+    rdfs:label "0-Magazin";
+    qudt:hasUnit unit:M;
+    spot:represents domhof:ref_0-magazin;
+    spot-sg:hasBoundingBox "[-2.255502,-3.405834,-1.685484,2.255502,3.405834,1.685484]"^^spot-sg:boundingBoxArray;
+    spot:hasAppearance domhof:app_vs-0-magazin-in-vs-0-eg.
+
+domhof:vs-0-pumpenraum a spot:VolumeSpace, spot:EntitySpace;
+    rdfs:label "0-Pumpenraum";
+    qudt:hasUnit unit:M;
+    spot:represents domhof:ref_0-pumpenraum;
+    spot-sg:hasBoundingBox "[-2.443587,-3.405834,-1.685484,2.443587,3.405834,1.685484]"^^spot-sg:boundingBoxArray;
+    spot:hasAppearance domhof:app_vs-0-pumpenraum-in-vs-0-eg.
+
+domhof:vs-0-vorraete a spot:VolumeSpace, spot:EntitySpace;
+    rdfs:label "0-Vorraete";
+    qudt:hasUnit unit:M;
+    spot:represents domhof:ref_0-vorraete;
+    spot-sg:hasBoundingBox "[-1.604001,-1.646179,-1.685484,1.604001,1.646179,1.685484]"^^spot-sg:boundingBoxArray;
+    spot:hasAppearance domhof:app_vs-0-vorraete-in-vs-0-eg.
+
+domhof:vs-2-boden a spot:VolumeSpace, spot:EntitySpace;
+    rdfs:label "2-Boden";
+    qudt:hasUnit unit:M;
+    spot:represents domhof:ref_2-boden;
+    spot-sg:hasBoundingBox "[-2.478374,-3.405834,-1.975523,2.478374,3.405834,1.975523]"^^spot-sg:boundingBoxArray;
+    spot:hasAppearance domhof:app_vs-2-boden-in-vs-2-dg.
+
+domhof:vs-2-dg a spot:VolumeSpace, spot:EntitySpace;
+    rdfs:label "2-DG";
+    qudt:hasUnit unit:M;
+    spot:represents domhof:ref_2-dg;
+    spot-sg:hasBoundingBox "[-7.793029,-3.405834,-1.975523,7.793029,3.405834,1.975523]"^^spot-sg:boundingBoxArray;
+    spot:hasAppearance domhof:app_vs-2-dg-in-assetspace-domhof-6.
+
+# ---- Damages ----
+
+domhof:app_damage-1-in-vs-2-boden a spot:EntityAppearance;
+    spot:appearsIn domhof:vs-2-boden;
+    spot-am:hasAxisMapping domhof:app_damage-1-in-vs-2-boden_AM_X, domhof:app_damage-1-in-vs-2-boden_AM_Y, domhof:app_damage-1-in-vs-2-boden_AM_Z;
+    spot-am:hasBoundaryPointMapping domhof:app_damage-1-in-vs-2-boden_BPM_X_MIN, domhof:app_damage-1-in-vs-2-boden_BPM_X_MAX, domhof:app_damage-1-in-vs-2-boden_BPM_Y_MIN, domhof:app_damage-1-in-vs-2-boden_BPM_Y_MAX.
+
+domhof:app_damage-1-in-vs-2-boden_AM_X a spot-am:AxisMapping;
+    spot-am:hasAccuracy spot-am:Exact;
+    spot-am:hasAxisRelationType spot-am:Codirectional;
+    spot-am:hasSourceAxis domhof:damage-1_x_axis;
+    spot-am:hasTargetAxis domhof:vs-2-boden_x_axis.
+
+domhof:app_damage-1-in-vs-2-boden_AM_Y a spot-am:AxisMapping;
+    spot-am:hasAccuracy spot-am:Exact;
+    spot-am:hasAxisRelationType spot-am:Codirectional;
+    spot-am:hasSourceAxis domhof:damage-1_y_axis;
+    spot-am:hasTargetAxis domhof:vs-2-boden_y_axis.
+
+domhof:app_damage-1-in-vs-2-boden_AM_Z a spot-am:AxisMapping;
+    spot-am:hasAccuracy spot-am:Exact;
+    spot-am:hasAxisRelationType spot-am:Codirectional;
+    spot-am:hasSourceAxis domhof:damage-1_z_axis;
+    spot-am:hasTargetAxis domhof:vs-2-boden_z_axis.
+
+domhof:app_damage-1-in-vs-2-boden_BPM_X_MAX a spot-am:BoundaryPointMapping;
+    reloc:containedInLeft domhof:vs-2-boden;
+    spot-am:hasAccuracy spot-am:Approximate;
+    spot-am:hasSourcePoint domhof:damage-1_x_max_boundary_point.
+
+domhof:app_damage-1-in-vs-2-boden_BPM_X_MIN a spot-am:BoundaryPointMapping;
+    reloc:containedInLeft domhof:vs-2-boden;
+    spot-am:hasAccuracy spot-am:Approximate;
+    spot-am:hasSourcePoint domhof:damage-1_x_min_boundary_point.
+
+domhof:app_damage-1-in-vs-2-boden_BPM_Y_MAX a spot-am:BoundaryPointMapping;
+    reloc:containedInRear domhof:vs-2-boden;
+    spot-am:hasAccuracy spot-am:Approximate;
+    spot-am:hasSourcePoint domhof:damage-1_y_max_boundary_point.
+
+domhof:app_damage-1-in-vs-2-boden_BPM_Y_MIN a spot-am:BoundaryPointMapping;
+    reloc:containedInRear domhof:vs-2-boden;
+    spot-am:hasAccuracy spot-am:Approximate;
+    spot-am:hasSourcePoint domhof:damage-1_y_min_boundary_point.
+
+domhof:app_damage-2-in-plan-ug a spot:EntityAppearance;
+    spot:appearsIn domhof:plan-ug;
+    gom:hasTransformationMatrix "[40.624626,0,0,0,0,40.624626,0,0,0,0,40.624626,0,-1112.879761,371.465668,-0.000507,1]"^^gom:columnMajorArray.
+
+domhof:app_damage-3-in-plan-ug a spot:EntityAppearance;
+    spot:appearsIn domhof:plan-ug;
+    gom:hasTransformationMatrix "[40.624626,0,0,0,0,40.624626,0,0,0,0,40.624626,0,-1055.360107,373.163544,-0.000507,1]"^^gom:columnMajorArray.
+
+domhof:damage-1 a spot:PointSpace, spot:EntitySpace;
+    rdfs:label "Damage-1";
+    qudt:hasUnit unit:M;
+    spot:represents domhof:ref_damage-1;
+    spot:hasXAxis domhof:damage-1_x_axis;
+    spot:hasYAxis domhof:damage-1_y_axis;
+    spot:hasZAxis domhof:damage-1_z_axis;
+    spot:hasAppearance domhof:app_damage-1-in-vs-2-boden.
+
+domhof:damage-1_x_axis a spot:Axis;
+    rdfs:label "X axis of Damage-1";
+    spot-am:hasBoundaryPoint domhof:damage-1_x_min_boundary_point, domhof:damage-1_x_max_boundary_point.
+
+domhof:damage-1_x_max_boundary_point a spot-am:MaxBoundaryPoint;
+    rdfs:label "X max boundary point of Damage-1".
+
+domhof:damage-1_x_min_boundary_point a spot-am:MinBoundaryPoint;
+    rdfs:label "X min boundary point of Damage-1".
+
+domhof:damage-1_y_axis a spot:Axis;
+    rdfs:label "Y axis of Damage-1";
+    spot-am:hasBoundaryPoint domhof:damage-1_y_min_boundary_point, domhof:damage-1_y_max_boundary_point.
+
+domhof:damage-1_y_max_boundary_point a spot-am:MaxBoundaryPoint;
+    rdfs:label "Y max boundary point of Damage-1".
+
+domhof:damage-1_y_min_boundary_point a spot-am:MinBoundaryPoint;
+    rdfs:label "Y min boundary point of Damage-1".
+
+domhof:damage-1_z_axis a spot:Axis;
+    rdfs:label "Z axis of Damage-1".
+
+domhof:damage-2 a spot:PointSpace, spot:EntitySpace;
+    rdfs:label "Damage-2";
+    qudt:hasUnit unit:M;
+    spot:represents domhof:ref_damage-2;
+    spot:hasAppearance domhof:app_damage-2-in-plan-ug.
+
+domhof:damage-3 a spot:PointSpace, spot:EntitySpace;
+    rdfs:label "Damage-3";
+    qudt:hasUnit unit:M;
+    spot:represents domhof:ref_damage-3;
+    spot:hasAppearance domhof:app_damage-3-in-plan-ug.
+
+# ---- Pictures and camera positions ----
+
+domhof:app_picture-1-in-vs-2-dg a spot:EntityAppearance;
+    spot:appearsIn domhof:vs-2-dg;
+    gom:hasTransformationMatrix "[0,0.998882,0.047282,0,-0.050619,-0.047222,0.997601,0,0.998718,-0.002393,0.050562,0,2.912902,0.604733,-0.698975,1]"^^gom:columnMajorArray.
+
+domhof:app_picture-2-in-plan-dg a spot:EntityAppearance;
+    spot:appearsIn domhof:plan-dg;
+    gom:hasTransformationMatrix "[-0.540834,156.564499,7.391243,0,-19.324066,-7.401502,155.367828,0,155.543076,-0.375148,19.327993,0,-105.478279,251.900055,57.844753,1]"^^gom:columnMajorArray.
+
+domhof:app_picture-4-in-vs-0-eg a spot:EntityAppearance;
+    spot:appearsIn domhof:vs-0-eg;
+    gom:hasTransformationMatrix "[-0.977159,0.205029,-0.055882,0,-0.083403,-0.128145,0.988242,0,0.195457,0.970331,0.142318,0,2.637442,1.863751,0.293578,1]"^^gom:columnMajorArray.
+
+domhof:app_picture-5-in-assetspace-domhof-6 a spot:AssetAppearance;
+    spot:appearsIn domhof:assetspace-domhof-6;
+    gom:hasTransformationMatrix "[0.999836,-0.006953,-0.016688,0,0.015264,-0.169911,0.985341,0,-0.009686,-0.985435,-0.169777,0,2.637442,-8.89202,-3.156943,1]"^^gom:columnMajorArray.
+
+domhof:capture_picture-1 a sosa:Observation, prov:Activity;
+    sosa:madeBySensor domhof:sensor_picture-1;
+    sosa:hasResult domhof:snapshot_picture-1;
+    prov:used domhof:sensor_picture-1;
+    exif:focalLength "0.051"^^xsd:double;
+    exif:fNumber "2.8"^^xsd:double.
+
+domhof:capture_picture-2 a sosa:Observation, prov:Activity;
+    sosa:madeBySensor domhof:sensor_picture-2;
+    sosa:hasResult domhof:snapshot_picture-2;
+    prov:used domhof:sensor_picture-2;
+    exif:focalLength "0.025"^^xsd:double;
+    exif:fNumber "2.8"^^xsd:double.
+
+domhof:capture_picture-4 a sosa:Observation, prov:Activity;
+    sosa:madeBySensor domhof:sensor_picture-4;
+    sosa:hasResult domhof:snapshot_picture-4;
+    prov:used domhof:sensor_picture-4;
+    exif:focalLength "0.041"^^xsd:double;
+    exif:fNumber "2.8"^^xsd:double.
+
+domhof:capture_picture-5 a sosa:Observation, prov:Activity;
+    sosa:madeBySensor domhof:sensor_picture-5;
+    sosa:hasResult domhof:snapshot_picture-5;
+    prov:used domhof:sensor_picture-5;
+    exif:focalLength "0.081306"^^xsd:double;
+    exif:fNumber "2.8"^^xsd:double.
+
+domhof:distribution_picture-1 a dcat:Distribution;
+    rdfs:label "Picture-1 distribution";
+    dcat:accessURL <https://example.org/domhof/files/picture-1.jpg>;
+    dcat:downloadURL <https://example.org/domhof/files/picture-1.jpg>;
+    dcat:mediaType "image/jpeg";
+    dcterms:format "image/jpeg";
+    dcterms:title "Picture-1".
+
+domhof:distribution_picture-2 a dcat:Distribution;
+    rdfs:label "Picture-2 distribution";
+    dcat:accessURL <https://example.org/domhof/files/picture-2.jpg>;
+    dcat:downloadURL <https://example.org/domhof/files/picture-2.jpg>;
+    dcat:mediaType "image/jpeg";
+    dcterms:format "image/jpeg";
+    dcterms:title "Picture-2".
+
+domhof:distribution_picture-4 a dcat:Distribution;
+    rdfs:label "Picture-4 distribution";
+    dcat:accessURL <https://example.org/domhof/files/picture-4.jpg>;
+    dcat:downloadURL <https://example.org/domhof/files/picture-4.jpg>;
+    dcat:mediaType "image/jpeg";
+    dcterms:format "image/jpeg";
+    dcterms:title "Picture-4".
+
+domhof:distribution_picture-5 a dcat:Distribution;
+    rdfs:label "Picture-5 distribution";
+    dcat:accessURL <https://example.org/domhof/files/picture-5.jpg>;
+    dcat:downloadURL <https://example.org/domhof/files/picture-5.jpg>;
+    dcat:mediaType "image/jpeg";
+    dcterms:format "image/jpeg";
+    dcterms:title "Picture-5".
+
+domhof:picture-1 a spot:PointSpace, spot:EntitySpace;
+    rdfs:label "Picture-1";
+    qudt:hasUnit unit:M;
+    dcat:distribution domhof:distribution_picture-1;
+    spot:represents domhof:capture_picture-1;
+    spot:hasAppearance domhof:app_picture-1-in-vs-2-dg.
+
+domhof:picture-2 a spot:PointSpace, spot:EntitySpace;
+    rdfs:label "Picture-2";
+    qudt:hasUnit unit:M;
+    dcat:distribution domhof:distribution_picture-2;
+    spot:represents domhof:capture_picture-2;
+    spot:hasAppearance domhof:app_picture-2-in-plan-dg.
+
+domhof:picture-4 a spot:PointSpace, spot:EntitySpace;
+    rdfs:label "Picture-4";
+    qudt:hasUnit unit:M;
+    dcat:distribution domhof:distribution_picture-4;
+    spot:represents domhof:capture_picture-4;
+    spot:hasAppearance domhof:app_picture-4-in-vs-0-eg.
+
+domhof:picture-5 a spot:PointSpace, spot:EntitySpace;
+    rdfs:label "Picture-5";
+    qudt:hasUnit unit:M;
+    dcat:distribution domhof:distribution_picture-5;
+    spot:represents domhof:capture_picture-5;
+    spot:hasAppearance domhof:app_picture-5-in-assetspace-domhof-6.
+
+domhof:sensor_picture-1 a sosa:Sensor;
+    dcterms:title "Camera sensor for Picture-1".
+
+domhof:sensor_picture-2 a sosa:Sensor;
+    dcterms:title "Camera sensor for Picture-2".
+
+domhof:sensor_picture-4 a sosa:Sensor;
+    dcterms:title "Camera sensor for Picture-4".
+
+domhof:sensor_picture-5 a sosa:Sensor;
+    dcterms:title "Camera sensor for Picture-5".
+
+domhof:snapshot_picture-1 a dcat:Dataset, sosa:Result, foaf:Image;
+    dcterms:title "Picture-1";
+    dcat:distribution domhof:distribution_picture-1;
+    prov:wasGeneratedBy domhof:capture_picture-1.
+
+domhof:snapshot_picture-2 a dcat:Dataset, sosa:Result, foaf:Image;
+    dcterms:title "Picture-2";
+    dcat:distribution domhof:distribution_picture-2;
+    prov:wasGeneratedBy domhof:capture_picture-2.
+
+domhof:snapshot_picture-4 a dcat:Dataset, sosa:Result, foaf:Image;
+    dcterms:title "Picture-4";
+    dcat:distribution domhof:distribution_picture-4;
+    prov:wasGeneratedBy domhof:capture_picture-4.
+
+domhof:snapshot_picture-5 a dcat:Dataset, sosa:Result, foaf:Image;
+    dcterms:title "Picture-5";
+    dcat:distribution domhof:distribution_picture-5;
+    prov:wasGeneratedBy domhof:capture_picture-5.
+
+# ---- Referents ----
+
+domhof:ref_0-eg a bot:Storey;
+    rdfs:label "0-EG";
+    bot:hasSpace domhof:ref_0-flur, domhof:ref_0-heizung, domhof:ref_0-magazin, domhof:ref_0-pumpenraum, domhof:ref_0-vorraete.
+
+domhof:ref_0-flur a bot:Space;
+    rdfs:label "0-Flur".
+
+domhof:ref_0-heizung a bot:Space;
+    rdfs:label "0-Heizung".
+
+domhof:ref_0-magazin a bot:Space;
+    rdfs:label "0-Magazin".
+
+domhof:ref_0-pumpenraum a bot:Space;
+    rdfs:label "0-Pumpenraum".
+
+domhof:ref_0-vorraete a bot:Space;
+    rdfs:label "0-Vorraete".
+
+domhof:ref_2-boden a bot:Space;
+    rdfs:label "2-Boden".
+
+domhof:ref_2-dg a bot:Storey;
+    rdfs:label "2-DG";
+    bot:hasSpace domhof:ref_2-boden.
+
+domhof:ref_damage-1 a dot:Damage;
+    rdfs:label "Damage-1".
+
+domhof:ref_damage-2 a dot:Damage;
+    rdfs:label "Damage-2".
+
+domhof:ref_damage-3 a dot:Damage;
+    rdfs:label "Damage-3".
+
+domhof:ref_domhof-6 a bot:Building;
+    rdfs:label "Domhof-6";
+    bot:hasSpace domhof:ref_plan-dg, domhof:ref_plan-ug;
+    bot:hasStorey domhof:ref_0-eg, domhof:ref_2-dg.
+
+domhof:ref_plan-dg a bot:Space;
+    rdfs:label "HorizontalAreaSpace_GC_030_Dachgeschoss".
+
+domhof:ref_plan-ug a bot:Space;
+    rdfs:label "HorizontalAreaSpace_GC_030_Untergeschoss".
