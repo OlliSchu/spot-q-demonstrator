@@ -90,6 +90,6 @@ The code is [MIT](LICENSE). The vocabulary in [`semantic/`](semantic/) and the t
 
 ## Cite as
 
-Schulz, O. (2026). _SPOT-Q: Spatial queries over SPOT through SPARQL SERVICE_ (Version 0.3.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.XXXXXXX
+Schulz, O. (2026). _SPOT-Q: Spatial queries over SPOT through SPARQL SERVICE_ (Version 0.3.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.24599119
 
 [`CITATION.cff`](CITATION.cff) contains the same metadata in a machine-readable format.
